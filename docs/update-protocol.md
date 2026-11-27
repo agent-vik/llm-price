@@ -113,3 +113,15 @@
 - 同厂商多模型（Claude 系、Gemini 系、Qwen 系等）共享一个定价页，打开一次集中核对
 - 汇率先查：采集开始前先从中国银行获取 USD/CNY 中间价，所有 CNY 模型共用
 - 临时文件清理：采集过程中产生的临时 JSON/HTML 文件在写入真相源后立即删除，不留在仓库目录中
+
+### F. 2026-11-28 周更补充（按当日实测）
+
+- **Google**：`aistudio.google.com/docs/pricing` 经代理直抓 200，含全部 Gemini 4 定价（Carbon / Neon / Hydrogen 均无上下文阶梯）。Carbon 的 `$2/$10/$0.10 until Nov 30` 是时间型首发价，按规则 4 取 12-01 起的 `$4/$20/$0.20`。
+- **OpenAI**：长上文档（Long >272K）价格**不在首屏 HTML**，需浏览器点 `aria-label` 含 "Long" 的按钮再读 `table.innerText`：6.2 Astra `$16/$0.80/$60`、6.2 Sol `$4/$0.20/$15`、6.1 Terra `$1/$0.05/$3.75`、6 Luna `$0.10/$0.01/$0.375`。
+- **Anthropic**：API model ID 不在定价页，但官方 `docs/en/about-claude/models/overview` 可查到（`claude-fable-5-2` / `claude-opus-5-5` / `claude-sonnet-5-5` / `claude-haiku-5-5`）；本仓库 `official_id` 仍按惯例留空，需要时可直接采用，不必猜。
+- **xAI**：长上下文价在页面 JSON 的 `promptTextTokenPriceLongContext` / `cachedPromptTokenPriceLongContext` / `completionTokenPriceLongContext`，单位 1e-4 USD/1M（20000 = $2.00）；grok-4.7 长档 `$4/$1/$12`。
+- **腾讯**：curl 只得 ~988B 反爬脚本（EO_Bot 挑战）；`agent-browser` 渲染后 `eval "document.body.innerText"` 可拿全表（浏览器可过挑战，无需代理）。Hy4 目录价 CNY 6/0.3/18（限时 5 折至 12-31）、Hy4 Flash CNY 0.5/0.02/2（限时 5 折至 11-30 12:00），均按规则 4 忽略折扣。
+- **字节**：文档已迁至 `docs.volcengine.com/docs/ark/model-pricing`（旧 `/docs/82379/1544106` 仍指向同一文档）；正文是飞书式内嵌 JSON，curl 难解析，`agent-browser read <url>` 直接输出 markdown 表格（Seed 2.1 pro：CNY 6/1.2/30，[0,1024]K）。
+- **阿里**：国际站本次直连可读（无 WAF）。context-cache 文档口径为 explicit 命中 10%、implicit 命中 20%；但 `qwen4-max` / `qwen3.8-flash` 的缓存单价官方按模型单列（$0.075 / $0.016，非 10% 换算），以模型定价页为准。
+- **智谱**：GLM-5.4 已发布但仅 Coding Plan 可用，官方写明 Model API 待安全评估后开放——**无 API 价，不要填**。
+- 本次 28 个模型价格与 11-27 全量一致，仅刷新 `collected_at`（2026-11-28）、`fx_rate`（中行折算价 6.7075）并补全选取说明。
