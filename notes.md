@@ -57,7 +57,7 @@
 ```
 llm-price/
 ├── data/
-│   ├── models.json         # 模型列表（Victor 管理）
+│   ├── models.json         # 模型清单（范围与排序由 Victor 定，同线升级由 Agent 自动替换）
 │   └── prices.json         # 真相源（价格表）
 ├── docs/update-protocol.md # 价格收集与更新协议（含采集经验附录）
 ├── assets/
@@ -80,7 +80,7 @@ SEO 措施：完整 meta（description / keywords / author / robots）、Open Gr
 
 统计：页面内嵌 Google Analytics（`G-14SGRFWENB`）。
 
-## 6. 模型清单（顺序固定，增删由 Victor 定）
+## 6. 模型清单
 
 Gemini 4 Carbon / Gemini 4 Neon / Gemini 4 Hydrogen / Gemini 3.5 Flash-Lite / GPT 6.2 Astra / GPT 6.2 Sol / GPT 6.1 Terra / GPT 6 Luna / Claude Fable 5.2 / Claude Opus 5.5 / Claude Sonnet 5.5 / Claude Haiku 5.5 / Grok 4.7 / Seed 2.1 / Qwen 4 Max / Qwen 3.7 Plus / Qwen 3.8 Flash / Hy4 / Hy4 Flash / Deepseek V4 Pro / Deepseek V4.1 Flash / GLM 5.4 / GLM 5.3 Flash / Kimi K3.1 Pro / MiMo 2.6 Pro / MiMo 2.6 Flash / Minimax M4 / Minimax M3.1 Flash
 

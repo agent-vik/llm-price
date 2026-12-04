@@ -71,16 +71,16 @@
 | 厂商 | 定价页 URL | 备注 |
 |------|-----------|------|
 | Google Gemini | https://aistudio.google.com/docs/pricing | `ai.google.dev/gemini-api/docs/pricing` 会 301 跳转至此；经代理 HTTP 请求可得完整 HTML（含全部定价数据），无需浏览器渲染 |
-| OpenAI | https://developers.openai.com/api/docs/pricing | `platform.openai.com` 与直连常 403，经代理请求可得完整 HTML；定价数据在 `astro-island` 组件 props JSON（`rows` 数组）与渲染 `<table>` 内（列序：Model / Input / Output / Cached input / 30m write / 12h write） |
-| Anthropic | https://platform.claude.com/docs/en/about-claude/pricing | `docs.anthropic.com` 重定向至此；部分地区/IP 受限，受阻时可通过官方博客公告与搜索交叉验证 |
-| xAI | https://docs.x.ai/developers/models/grok-4.7 | 模型详情与搜索摘要均包含定价信息，按具体模型页核验 |
+| OpenAI | https://developers.openai.com/api/docs/pricing | `platform.openai.com` 与直连常 403，经代理请求可得完整 HTML；定价数据在 `astro-island` 组件 props JSON（`rows` 数组）与渲染 `<table>` 内（短上文档在首屏 HTML；长上文档 >272K 需浏览器切 Long 选项卡） |
+| Anthropic | https://platform.claude.com/docs/en/about-claude/pricing | `docs.anthropic.com` 重定向至此；定价页仅列展示名，API model ID 见 `docs/en/about-claude/models/overview`（本仓库 `official_id` 按惯例留空）；部分地区/IP 受限，受阻时可通过官方博客与搜索交叉验证 |
+| xAI | https://docs.x.ai/developers/models/grok-4.7 | 模型页内嵌 JSON 含 `promptTextTokenPrice*` / `cachedPromptTokenPrice*` / `completionTextTokenPrice*`（单位 `1e-4 USD / 1M tokens`，如 `20000` = `$2.00`） |
 | MiniMax | https://platform.minimax.io/docs/guides/pricing-paygo | 服务端渲染，直接可读 |
 | DeepSeek | https://api-docs.deepseek.com/quick_start/pricing | 服务端渲染，直接可读 |
-| 字节/豆包 Seed | https://www.volcengine.com/docs/82379/1544106 | 服务端渲染或内嵌 JSON，直接可读（火山方舟模型价格） |
-| 阿里 Qwen | https://www.alibabacloud.com/help/en/model-studio/model-pricing | 国际站直接 USD 报价，无需汇率换算；cache hit = input × 10%（见 context-cache 文档）。若国际站触发 WAF 滑块，按 §5 用 Wayback 快照兜底，或抓国内站 `help.aliyun.com/zh/model-studio/model-pricing`（CNY 口径，仅作交叉验证） |
+| 字节/豆包 Seed | https://www.volcengine.com/docs/82379/1544106 | 跳转至 `docs.volcengine.com/docs/ark/model-pricing`；页面表格含完整报价（火山方舟模型价格） |
+| 阿里 Qwen | https://www.alibabacloud.com/help/en/model-studio/model-pricing | 国际站（Singapore）直接 USD 报价；context-cache 默认 explicit 10% / implicit 20%，但部分模型（如 `qwen4-max`、`qwen3.8-flash`）缓存单价按模型文档单列，以模型页为准。遇 WAF 滑块按 §5 用 Wayback 快照兜底 |
 | 智谱 GLM | https://docs.z.ai/guides/overview/pricing | Z.AI 国际站直接 USD 报价，无需汇率换算；国内 `bigmodel.cn` 同价但为 CNY 且需浏览器渲染 |
 | Moonshot Kimi | https://platform.kimi.ai/docs/pricing/chat | 国际站直接 USD 报价，无需汇率换算；页面表格由 JS 组件注入，`.md` 导出仅含空壳表头，需解析渲染页或内嵌 `_jsx` 数据 |
-| 腾讯 HY/混元 | https://cloud.tencent.com/document/product/1823/130055 | TokenHub 官方价格页，JS 渲染页面，需通过浏览器/浏览工具读取 |
+| 腾讯 HY/混元 | https://cloud.tencent.com/document/product/1823/130055 | TokenHub 官方价格页，裸 curl 触发 `EO_Bot` 挑战，需通过浏览器渲染或 Cloudflare Browser Rendering 读取 |
 | 小米 MiMo | https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go | 直接可读；同页含国内 CNY 与海外 USD 两套定价，按国际站惯例取海外 USD 价 |
 
 ### B. 采集策略（按优先级试）
@@ -114,15 +114,3 @@
 - 同厂商多模型（Claude 系、Gemini 系、Qwen 系等）共享一个定价页，打开一次集中核对
 - 汇率先查：采集开始前先从中国银行获取 USD/CNY 中间价，所有 CNY 模型共用
 - 临时文件清理：采集过程中产生的临时 JSON/HTML 文件在写入真相源后立即删除，不留在仓库目录中
-
-### F. 2026-11-28 周更补充（按当日实测）
-
-- **Google**：`aistudio.google.com/docs/pricing` 经代理直抓 200，含全部 Gemini 4 定价（Carbon / Neon / Hydrogen 均无上下文阶梯）。Carbon 的 `$2/$10/$0.10 until Nov 30` 是时间型首发价，按规则 4 取 12-01 起的 `$4/$20/$0.20`。
-- **OpenAI**：长上文档（Long >272K）价格**不在首屏 HTML**，需浏览器点 `aria-label` 含 "Long" 的按钮再读 `table.innerText`：6.2 Astra `$16/$0.80/$60`、6.2 Sol `$4/$0.20/$15`、6.1 Terra `$1/$0.05/$3.75`、6 Luna `$0.10/$0.01/$0.375`。
-- **Anthropic**：API model ID 不在定价页，但官方 `docs/en/about-claude/models/overview` 可查到（`claude-fable-5-2` / `claude-opus-5-5` / `claude-sonnet-5-5` / `claude-haiku-5-5`）；本仓库 `official_id` 仍按惯例留空，需要时可直接采用，不必猜。
-- **xAI**：长上下文价在页面 JSON 的 `promptTextTokenPriceLongContext` / `cachedPromptTokenPriceLongContext` / `completionTokenPriceLongContext`，单位 1e-4 USD/1M（20000 = $2.00）；grok-4.7 长档 `$4/$1/$12`。
-- **腾讯**：curl 只得 ~988B 反爬脚本（EO_Bot 挑战）；`agent-browser` 渲染后 `eval "document.body.innerText"` 可拿全表（浏览器可过挑战，无需代理）。Hy4 目录价 CNY 6/0.3/18（限时 5 折至 12-31）、Hy4 Flash CNY 0.5/0.02/2（限时 5 折至 11-30 12:00），均按规则 4 忽略折扣。
-- **字节**：文档已迁至 `docs.volcengine.com/docs/ark/model-pricing`（旧 `/docs/82379/1544106` 仍指向同一文档）；正文是飞书式内嵌 JSON，curl 难解析，`agent-browser read <url>` 直接输出 markdown 表格（Seed 2.1 pro：CNY 6/1.2/30，[0,1024]K）。
-- **阿里**：国际站本次直连可读（无 WAF）。context-cache 文档口径为 explicit 命中 10%、implicit 命中 20%；但 `qwen4-max` / `qwen3.8-flash` 的缓存单价官方按模型单列（$0.075 / $0.016，非 10% 换算），以模型定价页为准。
-- **智谱**：GLM-5.4 已发布但仅 Coding Plan 可用，官方写明 Model API 待安全评估后开放——**无 API 价，不要填**。
-- 本次 28 个模型价格与 11-27 全量一致，仅刷新 `collected_at`（2026-11-28）、`fx_rate`（中行折算价 6.7075）并补全选取说明。
