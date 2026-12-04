@@ -1,5 +1,5 @@
 {
-  "_comment": "真相源（Source of Truth）。本文件是本项目可视化的唯一数据源。更新规则见 docs/update-protocol.md。价格单位：USD / 1M tokens。Agent 只更新本文件中的价格与元数据，不增删模型条目（模型增删由 Victor 修改 data/models.json）。",
+  "_comment": "真相源（Source of Truth）。本文件是本项目可视化的唯一数据源。更新规则见 docs/update-protocol.md。价格单位：USD / 1M tokens。Agent 负责更新价格与元数据，并在明确无歧义的同产品线版本升级时与 data/models.json 同步原地替换；有歧义或产品线增删由 Victor 决定。",
   "_schema": {
     "key": "模型的 display name（与 data/models.json 一致）",
     "input": "输入价格（USD / 1M tokens）",

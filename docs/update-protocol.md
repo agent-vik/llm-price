@@ -5,8 +5,9 @@
 ## 0. 目的与边界
 
 - 目的：从各模型**官方渠道**采集最新 API 定价，更新真相源 `data/prices.json`
-- **硬边界：Agent 只更新 `data/prices.json` 中的价格与元数据，绝不增删 `data/models.json` 中的模型**。模型的增删、改名、排序是 Victor 的决策
-- **新模型发现汇报**：若官方定价页出现现有模型的更新版本（如 GLM-5.3 → GLM-5.4），Agent 应在任务完成后的汇报中明确列出「检测到模型更新：XXX → YYY，建议添加」，但不自动写入 `models.json`。新增全新厂商/系列模型不在此列
+- **模型变更边界**：
+  - **无歧义的同产品线版本升级（自动执行）**：同一厂商同一产品线出现明确直接的版本迭代且官方已公布正式 API 定价时（如 `GLM 5.3 → GLM 5.4`、`Minimax M3 → Minimax M4`、`Claude Opus 5 → Claude Opus 5.5`），Agent 直接原地替换（同步更新 `data/models.json`、`data/prices.json` 与 `notes.md`，保持原排序位置），并在汇报中注明已自动升级
+  - **存在歧义或结构性变更（不自动改动，汇报给 Victor 决定）**：涉及新增全新厂商/产品线、档位拆分或合并、无法确定新旧模型对应关系、或新版本尚未公布正式 API 价格时，不改动 `data/models.json`，在汇报中说明情况并请 Victor 确认
 - **模型版本代替规则**：同一厂商的同一产品线出现更新版本时（如 Gemini 3.8 Flash → Gemini 4 Hydrogen、Claude Opus 5 → Opus 5.5），**新版本代替旧版本**，旧版本从列表移除。只有**全新产品线**的模型才追加（如 GPT 5.6 系列之外新增 GPT 6 Astra 系列）
 - 本协议由定时任务自动触发 Agent 执行
 
@@ -20,9 +21,9 @@
 4. **应用 canonical 选取规则**（见第 2 节）
 5. **换算为 USD / 1M tokens**（见第 3 节）
 6. **写入真相源**：更新 `data/prices.json` 对应条目（input、cached_input、output、official_id、source_url、collected_at、fx_rate、selection_note）
-7. 同步：若 `official_id` 或 `pricing_url` 有变化，同步更新 `data/models.json` 中该模型的这两个字段（仅这两个字段——名称与顺序不动）
+7. 同步：若 `official_id` 或 `pricing_url` 有变化，同步更新 `data/models.json`；若命中第 0 节「无歧义的同产品线版本升级」，原地替换 `data/models.json`、`data/prices.json` 与 `notes.md` 中的对应条目（保持排序不变）
 
-全部模型处理完后：**git commit + push**，并向 Victor 汇报：更新了哪些模型、哪些模型未找到官方价格、汇率与采集日期。
+全部模型处理完后：**git commit + push**，并向 Victor 汇报：更新了哪些模型、自动升级了哪些版本、哪些待确认事项（如有）、哪些模型未找到官方价格、汇率与采集日期。
 
 ## 2. canonical 价格选取规则
 
@@ -57,7 +58,7 @@
 ## 6. 提交规范
 
 - commit message：`data: refresh prices (YYYY-MM-DD)`
-- 若本次还同步了 official_id/pricing_url：`data: refresh prices + sync model ids (YYYY-MM-DD)`
+- 若本次同步了 `official_id`/`pricing_url` 或自动升级了同产品线模型版本：`data: refresh prices + upgrade models (YYYY-MM-DD)`（或注明具体升级项）
 
 ---
 

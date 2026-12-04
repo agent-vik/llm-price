@@ -16,7 +16,7 @@
 
 ### 2.2 设计约束（与 Victor 确认）
 - **价格维度**: 输入 / 输入缓存 / 输出 三项，统一规整为 **USD / 1M tokens**
-- **模型列表**: 由 Victor 指定、顺序固定，Agent 不自行增删
+- **模型列表**: 由 Victor 维护整体范围与排序；明确无歧义的同产品线版本升级由 Agent 自动原地替换，新增产品线/厂商或存在歧义的变更交由 Victor 决定
 - **价格来源**: Agent 去各官方渠道获取最新权威信息（官方文档 > 控制台定价页 > 官方博客），不用第三方聚合站
 - **更新方式**: 《价格收集与更新协议》（`docs/update-protocol.md`）由定时任务自动触发 Agent 执行，更新真相源
 - **汇率**: 每次采集用**当日最新 USD/CNY 汇率**换算 CNY 定价，并记录所用汇率
@@ -34,10 +34,10 @@
 `input` / `cached_input` / `output`（USD/1M）+ `official_id` / `source_url` / `collected_at` / `fx_rate` / `selection_note`
 
 ### 3.2 模型配置：`data/models.json`
-Victor 管理的模型列表（display / official_id / provider / pricing_url）。Agent 只可同步 `official_id` 与 `pricing_url` 两个字段，不可改名称与顺序。
+模型清单（display / official_id / provider / pricing_url）。Victor 决定整体范围与排序；Agent 可同步 `official_id` / `pricing_url`，并在遇到无歧义的同产品线版本升级时原地替换对应条目（保持原排序）。
 
 ### 3.3 更新协议：`docs/update-protocol.md`
-自包含的采集与更新流程，供定时任务自动触发 Agent 执行。核心边界：**只更新价格，不增删模型**。附采集经验（官方来源索引、抓取技巧、定价页常见坑、汇率来源、执行节奏）。
+自包含的采集与更新流程，供定时任务自动触发 Agent 执行。核心边界：**日常刷新价格，遇到无歧义的同产品线版本升级自动原地替换，有歧义或涉及产品线/厂商增删时再向 Victor 确认**。附采集经验（官方来源索引、抓取技巧、定价页常见坑、汇率来源、执行节奏）。
 
 ## 4. 可视化前端
 

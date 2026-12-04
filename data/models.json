@@ -1,5 +1,5 @@
 {
-  "description": "模型列表由 Victor 指定与维护。Agent 只更新价格数据（data/prices.json），不增删本文件中的模型。",
+  "description": "模型清单由 Victor 决定整体范围与排序；Agent 负责更新价格数据（data/prices.json），遇到明确无歧义的同产品线版本升级可自动原地替换，存在歧义或涉及新增产品线/厂商时交由 Victor 决定。",
   "currency": "USD per 1M tokens",
   "models": [
     {
