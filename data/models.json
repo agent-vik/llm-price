@@ -129,8 +129,8 @@
       "pricing_url": "https://api-docs.deepseek.com/quick_start/pricing"
     },
     {
-      "display": "GLM 5.3",
-      "official_id": "glm-5.3",
+      "display": "GLM 5.4",
+      "official_id": "glm-5.4",
       "provider": "Zhipu",
       "pricing_url": "https://docs.z.ai/guides/overview/pricing"
     },
@@ -159,8 +159,8 @@
       "pricing_url": "https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go"
     },
     {
-      "display": "Minimax M3",
-      "official_id": "MiniMax-M3",
+      "display": "Minimax M4",
+      "official_id": "MiniMax-M4",
       "provider": "MiniMax",
       "pricing_url": "https://platform.minimax.io/docs/guides/pricing-paygo"
     },
