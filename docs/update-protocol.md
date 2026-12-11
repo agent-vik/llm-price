@@ -70,11 +70,11 @@
 
 | 厂商 | 定价页 URL | 备注 |
 |------|-----------|------|
-| Google Gemini | https://aistudio.google.com/docs/pricing | `ai.google.dev/gemini-api/docs/pricing` 会 301 跳转至此；HTTP 请求可得完整 HTML，无需浏览器渲染 |
-| OpenAI | https://developers.openai.com/api/docs/pricing | `platform.openai.com` 与直连常 403，经代理或常规抓取此页可得完整 HTML；定价数据在 `astro-island` 组件 props JSON（`rows` 数组）与渲染 `<table>` 内（短上文档在首屏 HTML；长上文档需浏览器切换选项卡） |
-| Anthropic | https://platform.claude.com/docs/en/about-claude/pricing | `docs.anthropic.com` 重定向至此；定价页仅列展示名，API model ID 见 `docs/en/about-claude/models/overview`（本仓库 `official_id` 按惯例留空）；部分地区/IP 受限，受阻时可通过官方博客与搜索交叉验证 |
-| xAI | https://docs.x.ai/developers/models | 按 `models.json` 中的具体模型页核验；页面内嵌 JSON 含 `promptTextTokenPrice*` / `cachedPromptTokenPrice*` / `completionTextTokenPrice*`（单位 `1e-4 USD / 1M tokens`） |
-| MiniMax | https://platform.minimax.io/docs/guides/pricing-paygo | 服务端渲染，直接可读 |
+| Google Gemini | https://aistudio.google.com/docs/pricing | `ai.google.dev/gemini-api/docs/pricing` 会 301 跳转至此；HTTP 请求可得完整 HTML，无需浏览器渲染。本环境 aistudio 不可达时，可用 https://cloud.google.com/model-garden/pricing 的 Standard/Global 行交叉核验（与 Gemini API 同价） |
+| OpenAI | https://developers.openai.com/api/docs/pricing | `platform.openai.com` 与直连常 403，经代理或常规抓取此页可得完整 HTML；定价数据在 `astro-island` 组件 props JSON（`rows` 数组）与渲染 `<table>` 内（短上文档在首屏 HTML；长上文档需浏览器切换选项卡）。developers 域 403 时，`openai.com/business/pricing/#api` 含 API 价格卡，新模型发布公告（`openai.com/index/...`）给出官方 API 定价 |
+| Anthropic | https://platform.claude.com/docs/en/about-claude/pricing | `docs.anthropic.com` 重定向至此；定价页仅列展示名，API model ID 见 `docs/en/about-claude/models/overview`（本仓库 `official_id` 按惯例留空）；部分地区/IP 受限，受阻时 `claude.com/pricing#api` 可直接读取 API 价格表（缓存 Read/Write 分列），官方博客与搜索可交叉验证 |
+| xAI | https://docs.grok.com/developers/models | 文档已从 `docs.x.ai` 迁至 `docs.grok.com`；按 `models.json` 中的具体模型页核验 `Input` / `Cached` / `Output` 与 long-context 档 |
+| MiniMax | https://platform.minimax.io/docs/pricing/overview | 服务端渲染，直接可读（旧 `guides/pricing-paygo` 已重定向至此） |
 | DeepSeek | https://api-docs.deepseek.com/quick_start/pricing | 服务端渲染，直接可读 |
 | 字节/豆包 Seed | https://www.volcengine.com/docs/82379/1544106 | 跳转至 `docs.volcengine.com/docs/ark/model-pricing`；页面表格含完整报价（火山方舟模型价格） |
 | 阿里 Qwen | https://www.alibabacloud.com/help/en/model-studio/model-pricing | 国际站（Singapore）直接 USD 报价；context-cache 默认 explicit 10% / implicit 20%，若个别模型文档单列缓存单价则以模型页为准。遇 WAF 滑块按 §5 用 Wayback 快照兜底 |
