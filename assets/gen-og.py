@@ -6,7 +6,6 @@ import json, math, os
 from PIL import Image, ImageDraw, ImageFont
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-models = json.load(open(f'{BASE}/data/models.json'))['models']
 prices = json.load(open(f'{BASE}/data/prices.json'))['prices']
 
 # representative spread: one flagship per major vendor (Claude / GPT / Gemini / DeepSeek).
@@ -19,7 +18,6 @@ if missing:
 
 # ---- palette (mirrors assets/style.css) ----
 BG = (13, 17, 23)
-PANEL = (22, 27, 34)
 BORDER = (43, 50, 64)
 TEXT = (230, 232, 235)
 DIM = (154, 164, 178)
@@ -39,7 +37,6 @@ F_TITLE = font('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 58)
 F_SUB = font('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 24)
 F_NAME = font('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 24)
 F_TICK = font('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', 18)
-F_SMALL = font('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', 20)
 F_BADGE = font('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 20)
 
 # header
@@ -52,7 +49,6 @@ d.text((72, 132), 'Official API pricing of frontier models — USD / 1M tokens',
 CX = W // 2                 # center axis
 CHART_TOP, CHART_BOT = 200, 500
 HALF = 430                  # px per side
-NAME_W = 210                # center column width
 
 # log domain from all data (same rule as the site)
 vals = [prices[k][f] for k in prices for f in ('input', 'cached_input', 'output')
