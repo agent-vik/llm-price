@@ -142,7 +142,7 @@
       "fx_rate": null,
       "selection_note": "<=200K context tier; long-context tier (>200K) is $4/$1/$12"
     },
-    "Seed 2.1": {
+    "Seed 2.1 Pro": {
       "input": 0.89,
       "cached_input": 0.18,
       "output": 4.47,
@@ -151,6 +151,16 @@
       "collected_at": "2026-12-19",
       "fx_rate": 6.706,
       "selection_note": "CNY 6/1.2/30 (online inference, pro tier, [0,1024]K input) at fx 6.7060; batch/flex tiers not adopted"
+    },
+    "Seed 2.2 Turbo": {
+      "input": 0.45,
+      "cached_input": 0.02,
+      "output": 2.24,
+      "official_id": "doubao-seed-2-2-turbo-261215",
+      "source_url": "https://www.volcengine.com/docs/82379/1544106",
+      "collected_at": "2026-12-19",
+      "fx_rate": 6.706,
+      "selection_note": "CNY 3/0.15/15 (online inference, non-audio, [0,1024]K input) at fx 6.7060; batch/flex tiers not adopted"
     },
     "Qwen 4 Max": {
       "input": 1.5,

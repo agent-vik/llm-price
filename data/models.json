@@ -81,8 +81,14 @@
       "pricing_url": "https://docs.grok.com/developers/models/grok-4.7"
     },
     {
-      "display": "Seed 2.1",
+      "display": "Seed 2.1 Pro",
       "official_id": "doubao-seed-2.1-pro",
+      "provider": "ByteDance",
+      "pricing_url": "https://www.volcengine.com/docs/82379/1544106"
+    },
+    {
+      "display": "Seed 2.2 Turbo",
+      "official_id": "doubao-seed-2-2-turbo-261215",
       "provider": "ByteDance",
       "pricing_url": "https://www.volcengine.com/docs/82379/1544106"
     },
