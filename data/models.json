@@ -57,13 +57,13 @@
       "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
-      "display": "Claude Opus 5.5",
+      "display": "Claude Opus 5.6",
       "official_id": null,
       "provider": "Anthropic",
       "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
     },
     {
-      "display": "Claude Sonnet 5.5",
+      "display": "Claude Sonnet 5.6",
       "official_id": null,
       "provider": "Anthropic",
       "pricing_url": "https://platform.claude.com/docs/en/about-claude/pricing"
@@ -149,6 +149,12 @@
     {
       "display": "Kimi K3.1 Pro",
       "official_id": "kimi-k3.1-pro",
+      "provider": "Moonshot",
+      "pricing_url": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    {
+      "display": "Kimi K3.2 Flash",
+      "official_id": "kimi-k3.2-flash",
       "provider": "Moonshot",
       "pricing_url": "https://platform.kimi.ai/docs/pricing/chat"
     },
